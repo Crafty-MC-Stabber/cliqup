@@ -11,17 +11,15 @@
         <h1>CliQup</h1>
         <p class="subtitle">Click as fast as you can!</p>
         
+        <div class="user-info">
+            <p>Your Record: <span id="userRecord">0</span> clicks</p>
+        </div>
+        
         <div class="game-area">
-            <div class="stats">
-                <div class="stat-box">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value" id="timer">30</span>
-                    <span class="stat-unit">s</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-label">Clicks</span>
-                    <span class="stat-value" id="clicks">0</span>
-                </div>
+            <div class="timer-container">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">30</span>
+                <span class="stat-unit">s</span>
             </div>
             
             <div class="button-container">
@@ -30,12 +28,14 @@
             
             <div class="controls">
                 <button id="resetButton" class="reset-button">Reset</button>
+                <p class="reset-info" id="resetInfo"></p>
             </div>
         </div>
         
         <div class="result" id="result" style="display: none;">
             <h2>Game Over!</h2>
             <p class="final-score">You got <span id="finalScore">0</span> clicks!</p>
+            <p class="record-update" id="recordUpdate"></p>
         </div>
     </div>
     
