@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CliQup - Click Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CliQup</h1>
+        <p class="subtitle">Click as fast as you can!</p>
+        
+        <div class="game-area">
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">30</span>
+                    <span class="stat-unit">s</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Clicks</span>
+                    <span class="stat-value" id="clicks">0</span>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button id="gameButton" class="game-button">START</button>
+            </div>
+            
+            <div class="controls">
+                <button id="resetButton" class="reset-button">Reset</button>
+            </div>
+        </div>
+        
+        <div class="result" id="result" style="display: none;">
+            <h2>Game Over!</h2>
+            <p class="final-score">You got <span id="finalScore">0</span> clicks!</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
