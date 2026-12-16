@@ -6,6 +6,7 @@ let userId = null;
 let userRecord = 0;
 let resetCount = 0;
 let resetTimestamps = [];
+let shockwaveIndex = 0;
 
 const gameButton = document.getElementById('gameButton');
 const resetButton = document.getElementById('resetButton');
@@ -120,6 +121,7 @@ function createShockwave(event) {
     shockwave.className = 'ripple';
     shockwave.style.borderColor = getClickProgressColor(clickCount);
     shockwave.style.boxShadow = `0 0 15px ${getClickProgressColor(clickCount)}`;
+    shockwave.style.zIndex = shockwaveIndex++;
     
     const rect = gameButton.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
