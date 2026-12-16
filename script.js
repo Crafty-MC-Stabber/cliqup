@@ -122,7 +122,7 @@ function createShockwave(event) {
     shockwave.style.boxShadow = `0 0 15px ${getClickProgressColor(clickCount)}`;
     
     const rect = gameButton.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
+    const size = Math.max(rect.width, rect.height) * 1.5;
     
     // Center the shockwave on the button
     const x = (rect.width - size) / 2;

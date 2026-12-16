@@ -144,7 +144,6 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 1px;
     position: relative;
-    overflow: hidden;
 }
 
 .game-button:hover:not(:disabled) {
