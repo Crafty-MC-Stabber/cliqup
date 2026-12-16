@@ -123,8 +123,10 @@ function createShockwave(event) {
     
     const rect = gameButton.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
-    const x = event.clientX - rect.left - size / 2;
-    const y = event.clientY - rect.top - size / 2;
+    
+    // Center the shockwave on the button
+    const x = (rect.width - size) / 2;
+    const y = (rect.height - size) / 2;
     
     shockwave.style.width = shockwave.style.height = size + 'px';
     shockwave.style.left = x + 'px';
