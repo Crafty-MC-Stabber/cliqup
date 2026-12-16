@@ -92,12 +92,57 @@ function useReset() {
     return false;
 }
 
-gameButton.addEventListener('click', () => {
+// Color calculation for ripple
+function getClickProgressColor(currentClicks) {
+    const maxClicks = 300;
+    const progress = Math.min(currentClicks / maxClicks, 1);
+    
+    // Interpolate from purple to red
+    // Purple: hsl(263, 71%, 54%)
+    // Red: hsl(0, 100%, 50%)
+    const startHue = 263;
+    const endHue = 0;
+    const startSat = 71;
+    const endSat = 100;
+    const startLight = 54;
+    const endLight = 50;
+    
+    const hue = startHue + (endHue - startHue) * progress;
+    const saturation = startSat + (endSat - startSat) * progress;
+    const lightness = startLight + (endLight - startLight) * progress;
+    
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+// Create ripple effect
+function createRipple(event) {
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.backgroundColor = getClickProgressColor(clickCount);
+    
+    const rect = gameButton.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    
+    gameButton.appendChild(ripple);
+    
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+}
+
+gameButton.addEventListener('click', (event) => {
     if (!gameActive) {
         startGame();
     } else {
         clickCount++;
         gameButton.textContent = clickCount;
+        createRipple(event);
     }
 });
 
