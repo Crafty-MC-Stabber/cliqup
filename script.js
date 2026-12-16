@@ -114,25 +114,26 @@ function getClickProgressColor(currentClicks) {
     return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
 
-// Create ripple effect
-function createRipple(event) {
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.backgroundColor = getClickProgressColor(clickCount);
+// Create shockwave effect
+function createShockwave(event) {
+    const shockwave = document.createElement('span');
+    shockwave.className = 'ripple';
+    shockwave.style.borderColor = getClickProgressColor(clickCount);
+    shockwave.style.boxShadow = `0 0 15px ${getClickProgressColor(clickCount)}`;
     
     const rect = gameButton.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
     const x = event.clientX - rect.left - size / 2;
     const y = event.clientY - rect.top - size / 2;
     
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
+    shockwave.style.width = shockwave.style.height = size + 'px';
+    shockwave.style.left = x + 'px';
+    shockwave.style.top = y + 'px';
     
-    gameButton.appendChild(ripple);
+    gameButton.appendChild(shockwave);
     
     setTimeout(() => {
-        ripple.remove();
+        shockwave.remove();
     }, 600);
 }
 
@@ -142,7 +143,7 @@ gameButton.addEventListener('click', (event) => {
     } else {
         clickCount++;
         gameButton.textContent = clickCount;
-        createRipple(event);
+        createShockwave(event);
     }
 });
 
